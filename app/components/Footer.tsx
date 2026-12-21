@@ -1,8 +1,8 @@
-import { links } from "./data";
+import { Dictionary, links } from "../i18n";
 
-export const Footer = () => (
+export const Footer = ({ t }: { t: Dictionary["footer"] }) => (
     <footer id="contact" className="flex flex-col gap-6 border-t border-neutral-800 pb-14 pt-[72px]">
-        <div className="font-mono text-sm text-neutral-400">$ mail -s &quot;hello&quot;</div>
+        <div className="font-mono text-sm text-neutral-400">$ mail -s &quot;{t.subject}&quot;</div>
         <a
             href={links.email}
             className="break-all font-mono text-[clamp(1.6rem,5vw,3.25rem)] font-bold tracking-tight text-yellow-300 hover:text-yellow-200"
@@ -17,7 +17,7 @@ export const Footer = () => (
                 rel="noreferrer"
                 className="hover:text-yellow-300"
             >
-                source
+                {t.source}
             </a>
         </div>
     </footer>
