@@ -8,7 +8,7 @@ export const AboutSection = () => (
     >
         <Image
             alt="Luis Bustamante"
-            src="/main_photography.jpg"
+            src="/portrait.jpg"
             width={440}
             height={440}
             className="h-[220px] w-[220px] border border-neutral-700 object-cover contrast-105 grayscale"
@@ -26,8 +26,8 @@ export const AboutSection = () => (
                 30 international clients on small to mid-sized PHP, Python and JavaScript projects.
             </p>
             <p>
-                Today I work full time at eresmarketing, and I still build things for game
-                communities in my free time.
+                Today I work full time at eresmarketing, and I build CatalogoVE and a few open
+                source projects in my free time.
             </p>
             <ul className="mt-2 flex flex-wrap gap-2 font-mono text-[13px] text-neutral-100">
                 {skills.map((skill) => (

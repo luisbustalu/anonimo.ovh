@@ -16,8 +16,8 @@ export const HeroSection = () => (
         </h1>
         <p className="max-w-[620px] text-xl leading-normal text-neutral-300">
             Industrial engineer who taught himself to build software. Backend developer in PHP,
-            Python and JavaScript, now building a lead platform for real estate agencies at
-            eresmarketing.
+            Python and JavaScript, now building the lead system and CRM that real estate
+            agencies use at eresmarketing.
         </p>
         <div className="flex flex-wrap gap-3 font-mono text-sm">
             <a
