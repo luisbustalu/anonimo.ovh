@@ -1,40 +1,41 @@
 import Image from "next/image";
-import { FaUser } from "react-icons/fa";
+import { skills } from "./data";
 
 export const AboutSection = () => (
-    <div className="flex w-full gap-5 text-center sm:p-10 p-2 animate-fade-up">
-        <div className="flex flex-col lg:flex-row gap-5">
-            <div className="text-justify lg:w-1/2 w-full">
-                <div className="flex flex-row sm:gap-3 gap-1 mb-2 items-center">
-                    <FaUser className="text-3xl text-yellow-200"/>
-                    <div className="text-4xl" id="about-me">About me</div>
-                </div>
-                <div>
-                    <p className={"my-2"}>Hello! I’m Luis Bustamante, a 28 years old Venezuelan Industrial
-                        Engineer and back-end developer. My journey with computers started young, inspired
-                        by modding in multiplayer games, where I began programming with the pseudo-language Pawn.</p>
-
-                    <p className={"my-2"}>Although passionate about tech, I pursued a degree in Industrial
-                        Engineering, graduating in 2016 from Rafael Belloso Chacín University. During
-                        this period, and as a hobby, I continuously expanded my skills by learning new
-                        programming languages and exploring other tech stacks. After four years in the oil
-                        industry, the 2020 pandemic shifted my path toward freelancing, where I began
-                        taking on small projects.</p>
-
-                    <p className={"my-2"}>Since then, I’ve collaborated with around 30 international
-                        clients on various small to mid-sized PHP, Python and JavaScript projects, helping
-                        them solve technical challenges.</p>
-                </div>
-            </div>
-            <div className="flex justify-center items-center lg:w-1/2 w-full">
-                <Image
-                    alt="Luis Bustamante's photo"
-                    src="/main_photography.jpg"
-                    className="rounded-full aspect-square object-cover w-3/4 min-w-36 max-w-80"
-                    width={1000}
-                    height={1000}
-                />
-            </div>
+    <section
+        id="about"
+        className="flex scroll-mt-6 flex-wrap items-start gap-x-14 gap-y-10 border-t border-neutral-800 py-16"
+    >
+        <Image
+            alt="Luis Bustamante"
+            src="/main_photography.jpg"
+            width={440}
+            height={440}
+            className="h-[220px] w-[220px] border border-neutral-700 object-cover contrast-105 grayscale"
+        />
+        <div className="flex min-w-0 flex-[999_1_480px] flex-col gap-4 text-neutral-300">
+            <h2 className="font-mono text-sm font-medium text-yellow-300">$ cat about.md</h2>
+            <p>
+                I am a Venezuelan industrial engineer and backend developer. I started young,
+                modding multiplayer games and writing my first scripts in Pawn.
+            </p>
+            <p>
+                I graduated in Industrial Engineering from Rafael Belloso Chacín University in 2016
+                and spent four years in the oil industry, learning new languages and stacks on the
+                side. In 2020 the pandemic pushed me toward freelancing, where I worked with around
+                30 international clients on small to mid-sized PHP, Python and JavaScript projects.
+            </p>
+            <p>
+                Today I work full time at eresmarketing, and I still build things for game
+                communities in my free time.
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-2 font-mono text-[13px] text-neutral-100">
+                {skills.map((skill) => (
+                    <li key={skill} className="border border-neutral-700 px-3 py-1.5">
+                        {skill}
+                    </li>
+                ))}
+            </ul>
         </div>
-    </div>
+    </section>
 );
