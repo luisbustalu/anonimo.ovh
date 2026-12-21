@@ -1,44 +1,38 @@
-import { MdWavingHand } from "react-icons/md";
-import Link from "next/link";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { TbBrandFiverr } from "react-icons/tb";
+import { Dictionary, links } from "../i18n";
 
-export const HeroSection = () => (
-    <div className="lg:pt-40 lg:px-20 sm:p-10 p-2 items-center justify-items-center gap-5 animate-fade h-full">
-        <div className="sm:text-start text-center">
-            <div className="flex flex-row sm:gap-2 gap-1 sm:justify-start items-center justify-center text-xl xl:text-6xl lg:text-5xl md:text-3xl sm:text-2xl">
-                <MdWavingHand className="text-yellow-200 animate-wiggle-more animate-twice animate-delay-500" />
-                <p>Hi, I&#39;m </p>
-                <p className="bg-gray-900 p-2 font-bold text-yellow-300">Luis Bustamante</p>
-            </div>
-            <p className="sm:text-xl text-lg">
-                An Industrial Engineer who taught himself to develop in PHP, Python and JavaScript.
-            </p>
-            <p className="sm:text-xl text-lg">
-                Freelancing as a Backend Developer since 2022.
-            </p>
-            <div className="flex sm:flex-row sm:gap-6 sm:items-start items-center flex-col sm:mt-10 mt-3 gap-1">
-                <Link href="https://github.com/luisbustalu" target="_blank">
-                    <div className="flex flex-row items-center gap-1 hover:bg-gray-900 p-2 w-fit border-b-2 border-b-transparent hover:border-white">
-                        <FaGithub /> GitHub
-                    </div>
-                </Link>
-                <Link href="https://linkedin.com/in/luisbustalu" target="_blank">
-                    <div className="flex flex-row items-center gap-1 hover:bg-gray-900 p-2 w-fit border-b-2 border-b-transparent hover:border-white">
-                        <FaLinkedin /> LinkedIn
-                    </div>
-                </Link>
-                <Link href="https://fiverr.com/luisbustalu" target="_blank">
-                    <div className="flex flex-row items-center gap-1 hover:bg-gray-900 p-2 w-fit border-b-2 border-b-transparent hover:border-white">
-                        <TbBrandFiverr className="fill-white" /> Fiverr
-                    </div>
-                </Link>
-                <Link href="mailto:luis@anonimo.ovh" target="_blank">
-                    <div className="flex flex-row items-center gap-1 hover:bg-gray-900 p-2 w-fit border-b-2 border-b-transparent hover:border-white">
-                        <FaEnvelope /> Email
-                    </div>
-                </Link>
-            </div>
+const secondary = [
+    { label: "github", href: links.github },
+    { label: "linkedin", href: links.linkedin },
+    { label: "fiverr", href: links.fiverr },
+];
+
+export const HeroSection = ({ t }: { t: Dictionary["hero"] }) => (
+    <header id="top" className="flex animate-fade flex-col gap-7 pb-20 pt-16 sm:pb-24 sm:pt-24">
+        <div className="font-mono text-sm text-neutral-400">$ whoami</div>
+        <h1 className="font-mono text-[clamp(2.5rem,8vw,5.5rem)] font-bold leading-[1.02] tracking-[-0.03em]">
+            Luis
+            <br />
+            <span className="bg-yellow-300 px-[0.12em] text-neutral-950">Bustamante</span>
+        </h1>
+        <p className="max-w-[620px] text-xl leading-normal text-neutral-300">{t.intro}</p>
+        <div className="flex flex-wrap gap-3 font-mono text-sm">
+            <a
+                href={links.email}
+                className="bg-yellow-300 px-5 py-3 font-bold text-neutral-950 hover:bg-yellow-200"
+            >
+                {t.email}
+            </a>
+            {secondary.map((link) => (
+                <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="border border-neutral-700 px-5 py-3 hover:border-yellow-300 hover:text-yellow-300"
+                >
+                    {link.label}
+                </a>
+            ))}
         </div>
-    </div>
+    </header>
 );
